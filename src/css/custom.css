@@ -1,0 +1,157 @@
+/**
+ * FELIS のブランド色（アプリの DESIGN.md と同じ）。
+ *   墨 #15161A … 上部の帯・フッタ
+ *   緑 #0B7D6E（アプリの差し色 #0F9D8A を、白地の文字でも読める濃さにした物）
+ */
+
+:root {
+  --felis-ink: #15161a;
+  --felis-ink-light: #1b1c21;
+  --felis-green: #0f9d8a;
+
+  --ifm-color-primary: #0b7d6e;
+  --ifm-color-primary-dark: #0a7163;
+  --ifm-color-primary-darker: #096a5e;
+  --ifm-color-primary-darkest: #08584d;
+  --ifm-color-primary-light: #0c8979;
+  --ifm-color-primary-lighter: #0d907f;
+  --ifm-color-primary-lightest: #0fa491;
+
+  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
+  --ifm-code-font-size: 92%;
+  --ifm-line-height-base: 1.8;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+}
+
+/*
+ * 変更履歴の箇条書き（AURA の docs と同じ `.paste`）。
+ * 行頭の「・」は Markdown のリスト記号ではないので、行を改行でつないだだけでは 1 つの段落に潰れる。
+ * <br> を並べるより pre-wrap のほうが、選択してコピーしたときに改行がそのまま入る
+ * （Play Console のリリースノートに貼る用途）。フォントは本文のまま（pre ではなく div）。
+ */
+.paste {
+  white-space: pre-wrap; /* 改行はそのまま、長い行だけ折り返す */
+  word-break: break-word; /* 狭い画面で横スクロールにしない */
+  margin: 0 0 20px;
+}
+
+[data-theme='dark'] {
+  /* 暗い面では緑をそのまま置くと沈むので、明度を上げたものを使う */
+  --ifm-color-primary: #2bb8a4;
+  --ifm-color-primary-dark: #27a693;
+  --ifm-color-primary-darker: #259c8b;
+  --ifm-color-primary-darkest: #1e8172;
+  --ifm-color-primary-light: #36cab5;
+  --ifm-color-primary-lighter: #44cdb9;
+  --ifm-color-primary-lightest: #6cd8c8;
+
+  --ifm-background-color: #0f1013;
+  --ifm-background-surface-color: #16171b;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+}
+
+/* 上部の帯は明暗どちらでも墨 */
+.navbar {
+  background-color: var(--felis-ink);
+  --ifm-navbar-link-color: #e9ecee;
+  --ifm-navbar-link-hover-color: #ffffff;
+}
+
+.navbar__title,
+.navbar__brand {
+  color: #ffffff;
+  letter-spacing: 0.08em;
+}
+
+.footer--dark {
+  --ifm-footer-background-color: var(--felis-ink);
+}
+
+/* スマホで読むときに窮屈にならないよう、本文の余白と行間を少し広く取る */
+.markdown h1 {
+  letter-spacing: 0.04em;
+}
+
+.markdown table {
+  display: table;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .markdown {
+    font-size: 15px;
+  }
+
+  .markdown table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* 使い方（/guide）の画面写真。幅をそろえ、面の境目が分かるよう細い枠を付ける。
+   画像は static/img/guide/ に置く（ビルドで assets/images/ へ移るので、src ではなくページの class で当てる） */
+[class*='docs-doc-id-guide/'] .markdown img {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  margin: 8px 0 20px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+}
+
+/* トップのスクリーンショット */
+.store-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 1.5rem;
+}
+@media (min-width: 700px) {
+  .store-shots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.store-shots img {
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* トップの、アイコンと一言 */
+.felis-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 1.5rem;
+}
+.felis-hero img {
+  flex: none;
+  width: 128px;
+  height: 128px;
+  border-radius: 28px;
+}
+.felis-hero p {
+  margin: 0;
+}
+.felis-hero p:first-child {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+@media (max-width: 480px) {
+  .felis-hero { gap: 16px; }
+  .felis-hero img { width: 92px; height: 92px; border-radius: 20px; }
+  .felis-hero p:first-child { font-size: 1.3rem; }
+}
+
+/* PC の画面写真は幅いっぱい */
+.markdown .wide-shot img {
+  width: 100%;
+}
+
+/* 上の帯は明るい画面でも黒いので、≡ と明るさの切り替えは白で出す */
+.navbar__toggle,
+.navbar button[class*='toggleButton'] {
+  color: #fff;
+}
