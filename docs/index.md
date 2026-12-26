@@ -33,7 +33,7 @@ FELIS はまだ Google Play に出していません。このサイトには、�
 
 - 「明日 15時 歯医者 #健康」と書くと、日付・時刻・タグを読み取ってタスクにします
 - 「毎週月水金 7時 ジョギング」のような、くり返しも読み取ります
-- 期限・優先度・サブタスク・チェックリスト・メモ・コメントを付けられます
+- 期日・優先度・サブタスク・チェックリスト・メモ・コメントを付けられます
 - ほかのアプリの「共有」からも追加できます
 
 くわしくは [タスクを書く](/guide/add) へ。
@@ -91,7 +91,7 @@ FELIS はまだ Google Play に出していません。このサイトには、�
 <div className="store-shots">
   <img src="/felis/img/store/screenshot-01.webp" width="270" height="480" loading="lazy" alt="今日のタスク。期限切れ・今日・完了に分かれて並ぶ画面" />
   <img src="/felis/img/store/screenshot-02.webp" width="270" height="480" loading="lazy" alt="タスクを追加する画面。1 行の文から日付・時刻・タグを読み取っている" />
-  <img src="/felis/img/store/screenshot-03.webp" width="270" height="480" loading="lazy" alt="タスクの詳細。期限・優先度・チェックリスト・サブタスク・メモが並ぶ画面" />
+  <img src="/felis/img/store/screenshot-03.webp" width="270" height="480" loading="lazy" alt="タスクの詳細。期日・優先度・チェックリスト・サブタスク・メモが並ぶ画面" />
   <img src="/felis/img/store/screenshot-04.webp" width="270" height="480" loading="lazy" alt="カレンダーの予定表。週の帯の下に、その日のタスクと習慣が並ぶ画面" />
   <img src="/felis/img/store/screenshot-05.webp" width="270" height="480" loading="lazy" alt="習慣の画面。水を飲む・日記を書く・筋トレの進み具合が見える" />
   <img src="/felis/img/store/screenshot-06.webp" width="270" height="480" loading="lazy" alt="ポモドーロの画面。25 分のタイマーと「はじめる」のボタン" />
