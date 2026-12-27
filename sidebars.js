@@ -19,6 +19,7 @@ const sidebars = {
         'guide/calendar',
         'guide/habits',
         'guide/places',
+        'guide/save',
         'guide/widgets',
         'guide/look',
         'guide/import',
